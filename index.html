@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMate</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f3fc;
+  color: #39334b;
+  padding: 20px;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #8872b8;
+}
+
+.subtitle {
+  color: #938ba1;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.profile {
+  background: #e9e0f7;
+  border-radius: 50%;
+  padding: 12px;
+  font-size: 25px;
+}
+
+.welcome {
+  background: linear-gradient(135deg, #ded2f4, #fce3ed);
+  border-radius: 25px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.welcome h2 {
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.welcome p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #625873;
+}
+
+.bunny {
+  font-size: 65px;
+}
+
+.section-title {
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px 15px;
+  min-height: 145px;
+  box-shadow: 0 5px 18px #786a8b12;
+  border: 1px solid #eee8f5;
+}
+
+.card .emoji {
+  font-size: 32px;
+  margin-bottom: 13px;
+}
+
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.card p {
+  font-size: 12px;
+  color: #968da3;
+  line-height: 1.5;
+}
+
+.notes { background: #f1eafd; }
+.flash { background: #e6f5ed; }
+.planner { background: #fff0e8; }
+.progress { background: #fce9f0; }
+
+.revision {
+  margin-top: 25px;
+  background: #e8f3ef;
+  border-radius: 22px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.revision h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.revision p {
+  font-size: 12px;
+  color: #71877c;
+}
+
+.panda {
+  font-size: 48px;
+}
+
+.footer {
+  text-align: center;
+  color: #a49aad;
+  font-size: 12px;
+  margin-top: 28px;
+  padding-bottom: 10px;
+}
+</style>
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#DCCEF7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+
+<body>
+<div class="container">
+
+  <div class="header">
+    <div>
+      <div class="logo">StudyMate ♡</div>
+      <div class="subtitle">Your little study companion</div>
+    </div>
+    <div class="profile">🩺</div>
+  </div>
+
+  <div class="welcome">
+    <div>
+      <h2>Hello, Student! 🌷</h2>
+      <p>Your goals are waiting.<br>Let's make today productive!</p>
+    </div>
+    <div class="bunny">🐰</div>
+  </div>
+
+  <h2 class="section-title">Your Study Space</h2>
+
+  <
+<div class="grid">
+
+  <a href="notes.html" class="card notes" style="text-decoration:none;color:inherit;">
+    <div class="emoji">📚</div>
+    <h3>PDF Notes</h3>
+    <p>Keep your study material together.</p>
+  </a>
+
+  <a href="flashcards.html" class="card flash" style="text-decoration:none;color:inherit;">
+    <div class="emoji">🧠</div>
+    <h3>Flashcards</h3>
+    <p>Revise and remember important topics.</p>
+  </a>
+
+  <a href="planner.html" class="card planner" style="text-decoration:none;color:inherit;">
+    <div class="emoji">🗓️</div>
+    <h3>My Planner</h3>
+    <p>Organise your daily study tasks.</p>
+  </a>
+
+  <a href="progress.html" class="card progress" style="text-decoration:none;color:inherit;">
+    <div class="emoji">📊</div>
+    <h3>My Progress</h3>
+    <p>Keep track of your learning journey.</p>
+  </a>
+
+</div>
+
+
+    <div class="card planner">
+      <div class="emoji">🗓️</div>
+      <h3>My Planner</h3>
+      <p>Organise your daily study tasks.</p>
+    </div>
+
+    <div class="card progress">
+      <div class="emoji">📊</div>
+      <h3>My Progress</h3>
+      <p>Keep track of your learning journey.</p>
+    </div>
+
+  </>
+
+  <div class="revision">
+    <div>
+      <h3>Revision Time! ✨</h3>
+      <p>Small steps make big progress.</p>
+    </div>
+    <div class="panda">🐼</div>
+  </div>
+
+  <div class="footer">
+    Made with care for your learning ♡
+  </div>
+
+</div>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("StudyMate offline support enabled"))
+      .catch(error => console.error("Service Worker error:", error));
+  });
+}
+  </script>
+</body>
+</html>
+

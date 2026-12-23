@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5efff">
+<title>StudyMate • Flashcards</title>
+<style>
+:root{--bg:#f8f5fc;--paper:#fff;--ink:#393348;--muted:#827b91;--purple:#9b86c9;--purple2:#eee7fa;--pink:#f8e5ee;--sage:#e6f0e7;--line:#eee9f3;--shadow:0 8px 24px #4b3b6410}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-rounded,"Segoe UI",system-ui,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:10px 14px;background:var(--purple2);color:#51436e;font-weight:650}button.primary{background:var(--purple);color:white}button.softpink{background:var(--pink)}button.softgreen{background:var(--sage)}button.danger{background:#fbe8e8;color:#a64c58}button:disabled{opacity:.45;cursor:not-allowed}
+header{padding:22px max(16px,calc((100% - 1100px)/2));background:linear-gradient(120deg,#f0eafa,#fff1f5);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:850;letter-spacing:-.5px}.brand span{color:#927bbd}.sub{font-size:13px;color:var(--muted);margin-top:4px}
+main{max-width:1100px;margin:auto;padding:18px 16px 50px}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.stat,.panel,.folder,.cardtile{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.stat{padding:14px}.stat b{display:block;font-size:23px}.stat span{font-size:12px;color:var(--muted)}
+.panel{padding:16px;margin-bottom:15px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.crumbs{font-size:13px;color:var(--muted);margin:10px 0 14px}.crumbs button{padding:3px 7px;background:transparent;color:#76669b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}.folder{overflow:hidden;cursor:pointer;transition:.15s}.folder:hover,.cardtile:hover{transform:translateY(-2px)}.cover{height:95px;background:linear-gradient(135deg,#eee6fa,#f9e8ee);display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:34px}.cover img{width:100%;height:100%;object-fit:cover}.folderinfo{padding:11px}.folderinfo b{display:block;overflow-wrap:anywhere}.folderinfo small{color:var(--muted)}
+.cardtile{padding:12px;cursor:pointer;min-height:125px}.cardtile .miniimg{width:100%;height:65px;object-fit:cover;border-radius:10px;margin-top:8px}.muted{color:var(--muted);font-size:13px}.empty{text-align:center;padding:30px 12px;color:var(--muted)}
+input,textarea,select{width:100%;border:1px solid #e6dfed;border-radius:12px;padding:11px;background:#fff;color:var(--ink);outline:none}textarea{min-height:85px;resize:vertical}label{display:block;font-size:13px;font-weight:650;margin:10px 0 6px}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:#29223877;display:flex;align-items:center;justify-content:center;padding:14px;z-index:5}.modalbox{background:#fff;border-radius:20px;padding:18px;width:min(620px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 60px #21172e33}.modalhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.modalhead h2{font-size:19px;margin:0}
+.preview{border:1px dashed #d9cde9;border-radius:13px;min-height:75px;padding:8px;margin-top:7px}.preview img{max-width:100%;max-height:130px;object-fit:contain;border-radius:9px}
+.reviewwrap{max-width:700px;margin:18px auto}.flashcard{min-height:260px;background:linear-gradient(145deg,#fff,#f5effc);border:1px solid #e8dff2;border-radius:24px;box-shadow:var(--shadow);padding:25px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer}.flashcard h2{font-size:22px;white-space:pre-wrap;overflow-wrap:anywhere}.flashcard img{max-width:100%;max-height:190px;object-fit:contain;border-radius:12px}.sidehint{font-size:12px;color:var(--muted);margin-bottom:12px}.reviewcontrols{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+.analytics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.analytic{background:#faf8fd;border-radius:13px;padding:12px}.analytic b{font-size:20px;display:block}.analytic small{color:var(--muted)}
+.history{max-height:210px;overflow:auto}.historyrow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;gap:10px}
+footer{text-align:center;color:#a39bad;font-size:12px;padding:15px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.fieldgrid{grid-template-columns:1fr}.analytics{grid-template-columns:repeat(2,1fr)}header{padding:17px}.topline{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">Study<span>Mate</span> ✦ Flashcards</div><div class="sub">Organise • Review • Track your learning</div></div><div>🐰 <span class="muted">Your little study corner</span></div></header>
+<main>
+<div class="topline"><div><h2 style="margin:0;font-size:21px">Flashcard Library</h2><div class="muted">Create your own sections and add as many levels as you need.</div></div><div class="toolbar"><button onclick="openFolder()">＋ New section</button><button class="primary" onclick="openCard()">＋ New flashcard</button></div></div>
+<section class="stats">
+ <div class="stat"><b id="totalCards">0</b><span>Total flashcards</span></div>
+ <div class="stat"><b id="totalReviews">0</b><span>Total reviews</span></div>
+ <div class="stat"><b id="knownCount">0</b><span>Marked known</span></div>
+ <div class="stat"><b id="revisionCount">0</b><span>Need revision</span></div>
+</section>
+<section class="panel">
+ <div class="toolbar" style="justify-content:space-between"><strong>📚 Your sections</strong><div class="toolbar"><button onclick="showAnalytics()">📊 Review analytics</button><button onclick="showHistory()">🕘 Review history</button></div></div>
+ <div id="crumbs" class="crumbs"></div>
+ <div class="toolbar" style="margin-bottom:12px"><button class="softpink" onclick="openFolder()">＋ Add subsection here</button><button class="softgreen" onclick="openCard()">＋ Add card here</button><span class="muted" id="locationLabel"></span></div>
+ <div id="folderGrid" class="grid"></div>
+ <div id="cardGrid" class="grid" style="margin-top:12px"></div>
+ <div id="empty" class="empty">Create your first section or flashcard to begin. 🌷</div>
+</section>
+<section class="panel"><div class="toolbar" style="justify-content:space-between"><strong>🩺 Quick review</strong><span class="muted">Review cards in this section</span></div><p class="muted">Start a review session for cards in the current section, including its nested subsections.</p><button class="primary" onclick="startReview()">Start review session</button></section>
+</main>
+<footer>StudyMate Flashcards · Your data is saved on this device using IndexedDB.</footer>
+
+<div id="modal" class="modal hidden"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">Create</h2><button onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<div id="reviewModal" class="modal hidden"><div class="modalbox reviewwrap"><div class="modalhead"><h2>Flashcard review</h2><button onclick="closeReview()">✕</button></div><div class="sidehint" id="reviewProgress"></div><div class="flashcard" onclick="flipCard()"><div class="sidehint" id="sideLabel">QUESTION · Tap to flip</div><div id="reviewContent"></div></div><div class="reviewcontrols"><button onclick="flipCard()">↻ Flip card</button><button class="softgreen" onclick="rateCard('known')">✓ I know this</button><button class="softpink" onclick="rateCard('revision')">↻ Need revision</button></div><p class="muted" style="text-align:center">A review is counted when you choose one of the two rating buttons.</p></div></div>
+
+<script>
+const DB_NAME='StudyMateFlashcards', DB_VERSION=1;
+let db, currentFolder=null, folderPath=[], editingFolder=null, editingCard=null;
+let reviewQueue=[], reviewIndex=0, showingBack=false;
+const $=id=>document.getElementById(id);
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const d=req.result;
+ if(!d.objectStoreNames.contains('folders')){const s=d.createObjectStore('folders',{keyPath:'id',autoIncrement:true});s.createIndex('parentId','parentId',{unique:false});}
+ if(!d.objectStoreNames.contains('cards')){const s=d.createObjectStore('cards',{keyPath:'id',autoIncrement:true});s.createIndex('folderId','folderId',{unique:false});}
+ if(!d.objectStoreNames.contains('reviews')){const s=d.createObjectStore('reviews',{keyPath:'id',autoIncrement:true});s.createIndex('cardId','cardId',{unique:false});s.createIndex('reviewedAt','reviewedAt',{unique:false});}
+ };req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function tx(store,mode='readonly'){return db.transaction(store,mode).objectStore(store)}
+function reqPromise(req){return new Promise((res,rej)=>{req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error)})}
+async function all(store){return reqPromise(tx(store).getAll())}
+async function save(store,obj){return reqPromise(tx(store,'readwrite').put(obj))}
+async function add(store,obj){return reqPromise(tx(store,'readwrite').add(obj))}
+async function del(store,id){return reqPromise(tx(store,'readwrite').delete(id))}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openModal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modal').classList.remove('hidden')}
+function closeModal(){$('modal').classList.add('hidden')}
+function fileToData(file){return new Promise((resolve,reject)=>{if(!file)return resolve(null);const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+function renderCrumbs(){let html='<button onclick="goRoot()">All sections</button>';let parent=null;folderPath.forEach((f,i)=>{html+=' › <button onclick="goPath('+i+')">'+esc(f.name)+'</button>';});$('crumbs').innerHTML=html;$('locationLabel').textContent=folderPath.length?'Inside: '+folderPath[folderPath.length-1].name:'Library root';}
+async function render(){const [folders,cards,reviews]=await Promise.all([all('folders'),all('cards'),all('reviews')]);const visibleFolders=folders.filter(f=>(f.parentId??null)===currentFolder);const visibleCards=cards.filter(c=>(c.folderId??null)===currentFolder);
+ $('folderGrid').innerHTML=visibleFolders.map(f=>`<div class="folder"><div onclick="enterFolder(${f.id})"><div class="cover">${f.cover?`<img src="${f.cover}" alt="">`:'🌷'}</div><div class="folderinfo"><b>${esc(f.name)}</b><small>Open section</small></div></div><div class="toolbar" style="padding:0 9px 10px"><button onclick="editFolder(${f.id})">Edit</button><button class="danger" onclick="deleteFolder(${f.id})">Delete</button></div></div>`).join('');
+ $('cardGrid').innerHTML=visibleCards.map(c=>`<div class="cardtile" onclick="editCard(${c.id})"><div class="muted">FLASHCARD</div><b>${esc(c.frontText||'Image question')}</b>${c.frontImage?`<img class="miniimg" src="${c.frontImage}">`:''}<div class="muted" style="margin-top:7px">${c.reviewCount||0} reviews · ${c.lastStatus==='known'?'✓ Known':c.lastStatus==='revision'?'↻ Revise':'Not reviewed'}</div></div>`).join('');
+ $('empty').classList.toggle('hidden',visibleFolders.length+visibleCards.length>0);
+ $('totalCards').textContent=cards.length;$('totalReviews').textContent=reviews.length;$('knownCount').textContent=cards.filter(c=>c.lastStatus==='known').length;$('revisionCount').textContent=cards.filter(c=>c.lastStatus==='revision').length;
+ renderCrumbs();
+}
+function goRoot(){currentFolder=null;folderPath=[];render()}
+function goPath(i){folderPath=folderPath.slice(0,i+1);currentFolder=folderPath[folderPath.length-1].id;render()}
+async function enterFolder(id){const f=(await all('folders')).find(x=>x.id===id);if(!f)return;folderPath.push(f);currentFolder=id;render()}
+function openFolder(id=null){editingFolder=id;const f=id?null:null;openModal(id?'Edit section':'Create section',`<label>Section name</label><input id="folderName" placeholder="e.g. Biology"><label>Cover image (optional)</label><input id="folderCover" type="file" accept="image/*"><div class="preview" id="coverPreview">Cover preview</div><div class="actions"><button class="primary" onclick="saveFolder()">Save section</button><button onclick="closeModal()">Cancel</button></div>`);if(id)loadFolderForm(id)}
+async function loadFolderForm(id){const f=(await all('folders')).find(x=>x.id===id);if(!f)return;$('folderName').value=f.name;if(f.cover)$('coverPreview').innerHTML=`<img src="${f.cover}">`}
+async function editFolder(id){openFolder(id)}
+async function saveFolder(){const name=$('folderName').value.trim();if(!name){alert('Enter a section name.');return}const file=$('folderCover').files[0];let cover=file?await fileToData(file):null;let obj;if(editingFolder){obj=(await all('folders')).find(f=>f.id===editingFolder);obj.name=name;if(cover)obj.cover=cover;}else obj={name,parentId:currentFolder,cover,createdAt:Date.now()};await save('folders',obj);editingFolder=null;closeModal();render()}
+async function deleteFolder(id){const folders=await all('folders'),cards=await all('cards');const descendants=new Set([id]);let changed=true;while(changed){changed=false;folders.forEach(f=>{if(descendants.has(f.parentId)&&!descendants.has(f.id)){descendants.add(f.id);changed=true}})}if(cards.some(c=>descendants.has(c.folderId))){alert('This section contains flashcards. Move or delete those cards first.');return}if(folders.some(f=>descendants.has(f.parentId)&&!descendants.has(f.id))){alert('This section is not empty. Delete its child sections first.');return}if(!confirm('Delete this section?'))return;await del('folders',id);render()}
+function openCard(id=null){editingCard=id;openModal(id?'Edit flashcard':'Create flashcard',`
+<div class="fieldgrid"><div><label>Front text</label><textarea id="frontText" placeholder="Question or prompt"></textarea><label>Front image (optional)</label><input id="frontFile" type="file" accept="image/*"><div class="preview" id="frontPreview">Front image</div></div>
+<div><label>Back text</label><textarea id="backText" placeholder="Answer or explanation"></textarea><label>Back image (optional)</label><input id="backFile" type="file" accept="image/*"><div class="preview" id="backPreview">Back image</div></div></div>
+<div class="actions"><button class="primary" onclick="saveCard()">Save flashcard</button><button onclick="closeModal()">Cancel</button></div>`);if(id)loadCardForm(id)}
+async function loadCardForm(id){const c=(await all('cards')).find(x=>x.id===id);if(!c)return;$('frontText').value=c.frontText||'';$('backText').value=c.backText||'';if(c.frontImage)$('frontPreview').innerHTML=`<img src="${c.frontImage}">`;if(c.backImage)$('backPreview').innerHTML=`<img src="${c.backImage}">`}
+async function editCard(id){openCard(id)}
+async function saveCard(){const frontText=$('frontText').value.trim(),backText=$('backText').value.trim(),ff=$('frontFile').files[0],bf=$('backFile').files[0];let fi=ff?await fileToData(ff):null,bi=bf?await fileToData(bf):null;if(!frontText&&!fi){alert('Add front text or an image.');return}if(!backText&&!bi){alert('Add back text or an image.');return}let c=editingCard?(await all('cards')).find(x=>x.id===editingCard):{folderId:currentFolder,reviewCount:0,createdAt:Date.now()};c.frontText=frontText;c.backText=backText;if(fi)c.frontImage=fi;if(bi)c.backImage=bi;await save('cards',c);editingCard=null;closeModal();render()}
+async function deleteCard(id){if(!confirm('Delete this flashcard and its review history?'))return;const rs=(await all('reviews')).filter(r=>r.cardId===id);for(const r of rs)await del('reviews',r.id);await del('cards',id);closeModal();render()}
+async function editCard(id){openCard(id);const existing=(await all('cards')).find(c=>c.id===id);if(!existing)return;const body=$('modalBody');body.insertAdjacentHTML('beforeend',`<div class="actions"><button class="danger" onclick="deleteCard(${id})">Delete flashcard</button><button class="softgreen" onclick="beginSingleReview(${id})">Review this card</button></div>`)}
+async function collectCards(folderId,allFolders,allCards){const ids=new Set([folderId]);let change=true;while(change){change=false;allFolders.forEach(f=>{if(ids.has(f.parentId)&&!ids.has(f.id)){ids.add(f.id);change=true}})}return allCards.filter(c=>ids.has(c.folderId))}
+async function startReview(){const [folders,cards]=await Promise.all([all('folders'),all('cards')]);let selected;if(currentFolder===null)selected=cards;else selected=await collectCards(currentFolder,folders,cards);if(!selected.length){alert('There are no flashcards to review here yet.');return}reviewQueue=selected.sort(()=>Math.random()-.5);reviewIndex=0;showingBack=false;$('reviewModal').classList.remove('hidden');showReviewCard()}
+async function beginSingleReview(id){const c=(await all('cards')).find(x=>x.id===id);if(!c)return;reviewQueue=[c];reviewIndex=0;showingBack=false;closeModal();$('reviewModal').classList.remove('hidden');showReviewCard()}
+function flipCard(){if(!reviewQueue.length)return;showingBack=!showingBack;showReviewCard()}
+function showReviewCard(){const c=reviewQueue[reviewIndex];if(!c){closeReview();return}$('reviewProgress').textContent=`Card ${reviewIndex+1} of ${reviewQueue.length}`;$('sideLabel').textContent=showingBack?'ANSWER':'QUESTION · Tap to flip';const text=showingBack?c.backText:c.frontText,img=showingBack?c.backImage:c.frontImage;$('reviewContent').innerHTML=`${text?`<h2>${esc(text)}</h2>`:''}${img?`<img src="${img}" alt="Flashcard image">`:''}`;}
+async function rateCard(status){const c=reviewQueue[reviewIndex];c.reviewCount=(c.reviewCount||0)+1;c.lastStatus=status;c.lastReviewed=Date.now();await save('cards',c);await add('reviews',{cardId:c.id,status,reviewedAt:Date.now()});reviewIndex++;showingBack=false;if(reviewIndex>=reviewQueue.length){alert('Review session complete!');closeReview()}else showReviewCard();render()}
+function closeReview(){$('reviewModal').classList.add('hidden');reviewQueue=[];render()}
+async function showAnalytics(){const [cards,reviews,folders]=await Promise.all([all('cards'),all('reviews'),all('folders')]);const now=Date.now(),day=86400000,week=7*day,month=30*day;const count=n=>reviews.filter(r=>now-r.reviewedAt<n).length;let byFolder=folders.map(f=>({name:f.name,n:cards.filter(c=>c.folderId===f.id).reduce((s,c)=>s+(c.reviewCount||0),0)})).filter(x=>x.n);openModal('Review analytics',`<div class="analytics"><div class="analytic"><b>${cards.length}</b><small>Total cards</small></div><div class="analytic"><b>${reviews.length}</b><small>All-time reviews</small></div><div class="analytic"><b>${count(day)}</b><small>Today</small></div><div class="analytic"><b>${count(week)}</b><small>Last 7 days</small></div><div class="analytic"><b>${count(month)}</b><small>Last 30 days</small></div><div class="analytic"><b>${cards.filter(c=>c.lastStatus==='known').length}</b><small>Known cards</small></div></div><h3>Reviews by section</h3>${byFolder.length?byFolder.map(x=>`<div class="historyrow"><span>${esc(x.name)}</span><b>${x.n} reviews</b></div>`).join(''):'<p class="muted">No section reviews yet.</p>'}<p class="muted">Section totals count reviews of cards directly inside each section. Nested sections are shown separately.</p>`)}
+async function showHistory(){const [reviews,cards]=await Promise.all([all('reviews'),all('cards')]);const sorted=reviews.sort((a,b)=>b.reviewedAt-a.reviewedAt);openModal('Review history',`<div class="history">${sorted.length?sorted.map(r=>{const c=cards.find(x=>x.id===r.cardId);return `<div class="historyrow"><span>${esc(c?.frontText||'Image flashcard')}</span><span>${r.status==='known'?'✓ Known':'↻ Revision'}<br>${new Date(r.reviewedAt).toLocaleString()}</span></div>`}).join(''):'<p class="empty">No reviews recorded yet.</p>'}</div>`)}
+(async()=>{try{db=await openDB();await render()}catch(e){alert('Could not open local flashcard storage: '+e.message)}})();
+</script>
+</body></html>
