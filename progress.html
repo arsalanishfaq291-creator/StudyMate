@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5efff">
+<title>StudyMate • My Progress</title>
+
+<style>
+:root{
+--bg:#f8f5fc;
+--paper:#fff;
+--ink:#393348;
+--muted:#827b91;
+--purple:#9b86c9;
+--purple2:#eee7fa;
+--pink:#f8e5ee;
+--sage:#e6f0e7;
+--line:#eee9f3;
+--shadow:0 8px 24px #4b3b6410;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--bg);color:var(--ink);
+font-family:Inter,"Segoe UI",system-ui,sans-serif;
+}
+header{
+padding:22px max(16px,calc((100% - 1050px)/2));
+background:linear-gradient(120deg,#f0eafa,#fff1f5);
+display:flex;justify-content:space-between;
+align-items:center;gap:12px;flex-wrap:wrap;
+}
+.brand{font-size:23px;font-weight:850}
+.brand span{color:#927bbd}
+.sub{font-size:13px;color:var(--muted);margin-top:4px}
+main{max-width:1050px;margin:auto;padding:20px 16px 45px}
+h2{font-size:20px;margin:0 0 14px}
+.muted{color:var(--muted);font-size:13px}
+.panel,.stat,.achievement{
+background:var(--paper);border:1px solid var(--line);
+border-radius:18px;box-shadow:var(--shadow);
+}
+.panel{padding:17px;margin-bottom:16px}
+.stats{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:11px;margin-bottom:16px;
+}
+.stat{padding:15px}
+.stat b{font-size:25px;display:block}
+.stat span{font-size:12px;color:var(--muted)}
+.grid{
+display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.progress-track{
+height:12px;background:#eee9f4;border-radius:20px;
+overflow:hidden;margin:10px 0;
+}
+.progress-fill{
+height:100%;width:0%;background:var(--purple);
+border-radius:20px;transition:width .3s;
+}
+.chart{
+height:175px;display:flex;align-items:flex-end;
+justify-content:space-around;gap:10px;
+padding:15px 5px 0;
+border-bottom:1px solid var(--line);
+}
+.bar-wrap{
+flex:1;height:100%;display:flex;flex-direction:column;
+align-items:center;justify-content:flex-end;gap:6px;
+}
+.bar{
+width:70%;max-width:45px;min-height:3px;
+background:linear-gradient(180deg,#b9a6df,#947dc2);
+border-radius:8px 8px 2px 2px;
+}
+.bar-count{font-size:11px;color:var(--muted)}
+.bar-label{font-size:11px;color:var(--muted)}
+.achievements{
+display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+}
+.achievement{padding:13px;text-align:center}
+.achievement .emoji{font-size:27px}
+.achievement b{display:block;font-size:13px;margin-top:5px}
+.achievement small{font-size:11px;color:var(--muted)}
+.locked{opacity:.45;filter:grayscale(1)}
+button{
+border:0;border-radius:12px;padding:10px 15px;
+background:var(--purple2);color:#51436e;
+font-weight:650;cursor:pointer;
+}
+button.primary{background:var(--purple);color:white}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.activity-row{
+display:flex;justify-content:space-between;
+gap:10px;padding:10px 0;
+border-bottom:1px solid var(--line);
+font-size:13px;
+}
+.activity-row:last-child{border-bottom:0}
+.panda{
+text-align:center;background:linear-gradient(120deg,#f0eafa,#fff1f5);
+border-radius:18px;padding:18px;margin-bottom:16px;
+}
+.panda .face{font-size:55px}
+.panda h2{margin:5px 0}
+footer{text-align:center;color:#a39bad;font-size:12px;padding:15px}
+@media(max-width:650px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.achievements{grid-template-columns:repeat(2,1fr)}
+.grid{grid-template-columns:1fr}
+header{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>
+  <div class="brand">Study<span>Mate</span> ✦ My Progress</div>
+  <div class="sub">Your learning journey • Your achievements</div>
+ </div>
+ <div>🐼 <span class="muted">Progress Panda</span></div>
+</header>
+
+<main>
+
+ <div class="panda">
+  <div class="face">🐼🎀</div>
+  <h2 id="pandaMessage">Welcome to your progress page!</h2>
+  <div class="muted" id="pandaSub">Every review is a step forward.</div>
+ </div>
+
+ <div class="actions" style="margin-bottom:15px">
+  <button class="primary" onclick="loadProgress()">↻ Refresh progress</button>
+  <button onclick="location.href='index.html'">⌂ Dashboard</button>
+  <button onclick="location.href='flashcards.html'">📚 Flashcards</button>
+  <button onclick="location.href='planner.html'">📅 Planner</button>
+ </div>
+
+ <section class="stats">
+  <div class="stat">
+   <b id="totalCards">0</b>
+   <span>Total flashcards</span>
+  </div>
+  <div class="stat">
+   <b id="totalReviews">0</b>
+   <span>Total reviews</span>
+  </div>
+  <div class="stat">
+   <b id="completedTasks">0</b>
+   <span>Completed tasks</span>
+  </div>
+  <div class="stat">
+   <b id="knownCards">0</b>
+   <span>Marked known</span>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>📚 Flashcard progress</h2>
+  <div class="grid">
+   <div>
+    <div class="muted">Cards marked known</div>
+    <h2 id="knownPercent">0%</h2>
+    <div class="progress-track">
+     <div class="progress-fill" id="knownBar"></div>
+    </div>
+   </div>
+   <div>
+    <div class="muted">Cards needing revision</div>
+    <h2 id="revisionCards">0</h2>
+    <div class="muted">Cards last marked for revision.</div>
+   </div>
+  </div>
+  <div class="activity-row">
+   <span>Cards never reviewed</span>
+   <b id="unreviewedCards">0</b>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>📅 Planner progress</h2>
+  <div class="grid">
+   <div>
+    <div class="muted">Tasks completed</div>
+    <h2 id="taskPercent">0%</h2>
+    <div class="progress-track">
+     <div class="progress-fill" id="taskBar"></div>
+    </div>
+   </div>
+   <div>
+    <div class="muted">Pending tasks</div>
+    <h2 id="pendingTasks">0</h2>
+    <div class="muted">Tasks not marked complete.</div>
+   </div>
+  </div>
+  <div class="activity-row">
+   <span>Total tasks</span>
+   <b id="allTasks">0</b>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>📊 Your last 7 days</h2>
+  <p class="muted">Number of flashcard reviews recorded each day.</p>
+  <div class="chart" id="weeklyChart"></div>
+ </section>
+
+ <section class="panel">
+  <h2>🏆 Your achievements</h2>
+  <p class="muted">Complete study milestones to unlock achievements.</p>
+  <div class="achievements" id="achievements"></div>
+ </section>
+
+ <section class="panel">
+  <h2>🕘 Recent study activity</h2>
+  <div id="recentActivity">
+   <p class="muted">Loading activity...</p>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>⏱️ Study time</h2>
+  <p class="muted">
+   Your current Timer page does not provide saved study-session
+   records to this Progress page. Study time will be displayed
+   when session tracking is connected.
+  </p>
+ </section>
+
+ <p class="muted" style="text-align:center">
+  Progress is calculated from your StudyMate data saved on this device.
+ </p>
+
+</main>
+
+<footer>StudyMate • Keep learning, one day at a time 🌷</footer>
+
+<script>
+const DB_NAME = "StudyMateFlashcards";
+const DB_VERSION = 1;
+const PLANNER_KEY = "StudyMatePlannerTasks";
+
+const $ = id => document.getElementById(id);
+
+let db;
+
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  const request = indexedDB.open(DB_NAME,DB_VERSION);
+
+  request.onupgradeneeded = () => {
+   const d = request.result;
+
+   if(!d.objectStoreNames.contains("folders")){
+    const s=d.createObjectStore("folders",{
+     keyPath:"id",autoIncrement:true
+    });
+    s.createIndex("parentId","parentId",{unique:false});
+   }
+
+   if(!d.objectStoreNames.contains("cards")){
+    const s=d.createObjectStore("cards",{
+     keyPath:"id",autoIncrement:true
+    });
+    s.createIndex("folderId","folderId",{unique:false});
+   }
+
+   if(!d.objectStoreNames.contains("reviews")){
+    const s=d.createObjectStore("reviews",{
+     keyPath:"id",autoIncrement:true
+    });
+    s.createIndex("cardId","cardId",{unique:false});
+    s.createIndex("reviewedAt","reviewedAt",{unique:false});
+   }
+  };
+
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error);
+ });
+}
+
+function getAll(storeName){
+ return new Promise((resolve,reject)=>{
+  if(!db.objectStoreNames.contains(storeName)){
+   resolve([]);
+   return;
+  }
+
+  const request=db.transaction(storeName,"readonly")
+                  .objectStore(storeName).getAll();
+
+  request.onsuccess=()=>resolve(request.result || []);
+  request.onerror=()=>reject(request.error);
+ });
+}
+
+function getPlannerTasks(){
+ try{
+  const data=JSON.parse(localStorage.getItem(PLANNER_KEY)||"[]");
+  return Array.isArray(data)?data:[];
+ }catch(error){
+  return [];
+ }
+}
+
+function sameDay(a,b){
+ return a.getFullYear()===b.getFullYear() &&
+        a.getMonth()===b.getMonth() &&
+        a.getDate()===b.getDate();
+}
+
+function dateLabel(date){
+ return date.toLocaleDateString("en-US",{weekday:"short"});
+}
+
+function renderChart(reviews){
+ const container=$("weeklyChart");
+ const days=[];
+
+ for(let i=6;i>=0;i--){
+  const d=new Date();
+  d.setHours(0,0,0,0);
+  d.setDate(d.getDate()-i);
+
+  const count=reviews.filter(r=>{
+   return r.reviewedAt && sameDay(new Date(r.reviewedAt),d);
+  }).length;
+
+  days.push({date:d,count});
+ }
+
+ const max=Math.max(1,...days.map(d=>d.count));
+
+ container.innerHTML=days.map(d=>{
+  const height=d.count===0?3:Math.max(8,(d.count/max)*115);
+
+  return `
+   <div class="bar-wrap">
+    <span class="bar-count">${d.count}</span>
+    <div class="bar" style="height:${height}px"></div>
+    <span class="bar-label">${dateLabel(d.date)}</span>
+   </div>
+  `;
+ }).join("");
+}
+
+function renderAchievements(cards,reviews,tasks){
+ const known=cards.filter(c=>c.lastStatus==="known").length;
+ const completed=tasks.filter(t=>t.done===true).length;
+
+ const items=[
+  {
+   emoji:"🌱",name:"First Review",
+   description:"Complete 1 review",
+   unlocked:reviews.length>=1
+  },
+  {
+   emoji:"📚",name:"Bookworm",
+   description:"Create 10 flashcards",
+   unlocked:cards.length>=10
+  },
+  {
+   emoji:"⭐",name:"Review Star",
+   description:"Complete 25 reviews",
+   unlocked:reviews.length>=25
+  },
+  {
+   emoji:"🏅",name:"Knowledge Seeker",
+   description:"Mark 10 cards known",
+   unlocked:known>=10
+  },
+  {
+   emoji:"🎯",name:"Task Finisher",
+   description:"Complete 5 tasks",
+   unlocked:completed>=5
+  },
+  {
+   emoji:"🏆",name:"Review Champion",
+   description:"Complete 100 reviews",
+   unlocked:reviews.length>=100
+  }
+ ];
+
+ $("achievements").innerHTML=items.map(a=>`
+  <div class="achievement ${a.unlocked?"":"locked"}">
+   <div class="emoji">${a.emoji}</div>
+   <b>${a.name}</b>
+   <small>${a.unlocked?"Unlocked!":a.description}</small>
+  </div>
+ `).join("");
+}
+
+function renderRecentActivity(reviews,cards,tasks){
+ const events=[];
+
+ reviews.forEach(r=>{
+  const card=cards.find(c=>c.id===r.cardId);
+
+  events.push({
+   time:r.reviewedAt,
+   text:card?(card.frontText||"Image flashcard"):"Flashcard review",
+   detail:r.status==="known"?"✓ Marked known":"↻ Needs revision"
+  });
+ });
+
+ tasks.forEach(t=>{
+  if(t.done && t.completedAt){
+   events.push({
+    time:t.completedAt,
+    text:t.title||"Study task",
+    detail:"✓ Task completed"
+   });
+  }
+ });
+
+ events.sort((a,b)=>b.time-a.time);
+
+ $("recentActivity").innerHTML=events.length
+ ?events.slice(0,10).map(e=>`
+  <div class="activity-row">
+   <div>
+    <b>${escapeHTML(e.text)}</b>
+    <div class="muted">${e.detail}</div>
+   </div>
+   <span class="muted">${new Date(e.time).toLocaleDateString()}</span>
+  </div>
+ `).join("")
+ :'<p class="muted">No study activity yet. Start reviewing flashcards or completing tasks!</p>';
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+async function loadProgress(){
+ try{
+  if(!db) db=await openDB();
+
+  const [cards,reviews]=await Promise.all([
+   getAll("cards"),
+   getAll("reviews")
+  ]);
+
+  const tasks=getPlannerTasks();
+
+  const known=cards.filter(c=>c.lastStatus==="known").length;
+  const revision=cards.filter(c=>c.lastStatus==="revision").length;
+  const unreviewed=cards.filter(c=>(c.reviewCount||0)===0).length;
+
+  const completed=tasks.filter(t=>t.done===true).length;
+  const pending=tasks.length-completed;
+
+  const knownPct=cards.length
+   ?Math.round((known/cards.length)*100):0;
+
+  const taskPct=tasks.length
+   ?Math.round((completed/tasks.length)*100):0;
+
+  $("totalCards").textContent=cards.length;
+  $("totalReviews").textContent=reviews.length;
+  $("completedTasks").textContent=completed;
+  $("knownCards").textContent=known;
+
+  $("knownPercent").textContent=knownPct+"%";
+  $("knownBar").style.width=knownPct+"%";
+  $("revisionCards").textContent=revision;
+  $("unreviewedCards").textContent=unreviewed;
+
+  $("taskPercent").textContent=taskPct+"%";
+  $("taskBar").style.width=taskPct+"%";
+  $("pendingTasks").textContent=pending;
+  $("allTasks").textContent=tasks.length;
+
+  $("pandaMessage").textContent=
+   reviews.length===0 && tasks.length===0
+   ?"Your journey starts today!"
+   :reviews.length>=100
+   ?"Amazing work! Keep learning!"
+   :"You are making progress!";
+
+  $("pandaSub").textContent=
+   reviews.length+" flashcard reviews recorded so far.";
+
+  renderChart(reviews);
+  renderAchievements(cards,reviews,tasks);
+  renderRecentActivity(reviews,cards,tasks);
+
+ }catch(error){
+  console.error(error);
+  $("recentActivity").innerHTML=
+   '<p class="muted">Could not load your progress. Open Flashcards once and try again.</p>';
+ }
+}
+
+loadProgress();
+</script>
+
+</body>
+</html>
