@@ -1,1 +1,373 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5efff">
+<title>StudyMate - My Planner</title>
+<style>
+:root{
+--bg:#faf7fd;--paper:#fff;--purple:#a18bc9;
+--pink:#f8e6ef;--sage:#e6f1e8;--ink:#40394e;
+--muted:#898194;--line:#eee7f3;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--bg);color:var(--ink);
+font-family:Arial,sans-serif;
+}
+header{
+background:linear-gradient(120deg,#eee5fa,#fff0f5);
+padding:22px 16px;text-align:center;
+}
+h1{margin:5px;font-size:25px}
+.sub{color:var(--muted);font-size:13px}
+main{max-width:850px;margin:auto;padding:16px}
+.panel{
+background:white;border:1px solid var(--line);
+border-radius:18px;padding:16px;margin-bottom:15px;
+box-shadow:0 5px 20px #49345b0c;
+}
+.mascot{text-align:center;margin:10px}
+.cat{font-size:65px}
+.mascot p{margin:5px;color:var(--muted);font-size:13px}
+.stats{
+display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+}
+.stat{
+background:#faf7fd;border-radius:13px;padding:12px;text-align:center;
+}
+.stat b{display:block;font-size:23px;color:#927bbd}
+.stat small{font-size:11px;color:var(--muted)}
+input,select,textarea{
+width:100%;padding:11px;border:1px solid var(--line);
+border-radius:11px;margin:5px 0 10px;
+background:white;color:var(--ink);font:inherit;
+}
+label{font-size:13px;font-weight:bold}
+button{
+border:0;border-radius:11px;padding:11px 14px;
+background:#eee7f8;color:#574875;font-weight:bold;
+cursor:pointer;margin:3px;
+}
+.primary{background:var(--purple);color:white}
+.green{background:var(--sage)}
+.pink{background:var(--pink)}
+.danger{background:#fbe5e5;color:#a44}
+.toolbar{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.task{
+border:1px solid var(--line);border-radius:13px;
+padding:12px;margin:9px 0;background:#fff;
+}
+.task.done{background:#f1f8f1;opacity:.8}
+.task h3{margin:4px 0;font-size:16px}
+.task p{font-size:13px;color:var(--muted);margin:5px 0}
+.task.completed h3{text-decoration:line-through}
+.tag{font-size:11px;padding:4px 8px;border-radius:20px;background:#f1ebfa}
+.empty{text-align:center;padding:25px;color:var(--muted)}
+.progressbar{height:12px;background:#eee8f3;border-radius:20px;overflow:hidden}
+.progressfill{height:100%;background:#a18bc9;width:0;transition:.3s}
+.historyrow{
+display:flex;justify-content:space-between;
+padding:10px;border-bottom:1px solid var(--line);font-size:13px;
+}
+.modal{
+position:fixed;inset:0;background:#30263b88;
+display:none;align-items:center;justify-content:center;
+padding:15px;z-index:10;
+}
+.modalbox{
+background:white;border-radius:20px;padding:22px;
+max-width:400px;width:100%;text-align:center;
+}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:520px){
+.stats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div style="font-size:13px">🌷 STUDYMATE 🌷</div>
+<h1>My Study Planner</h1>
+<div class="sub">Plan your day • Complete your goals • Track your progress</div>
+</header>
+
+<main>
+
+<section class="mascot">
+<div class="cat">🐱🎀</div>
+<strong>Doctor Kitty 🩺</strong>
+<p>Your little study companion is ready!</p>
+</section>
+
+<section class="panel">
+<h3>📊 Your Progress</h3>
+<div class="stats">
+<div class="stat"><b id="total">0</b><small>Total tasks</small></div>
+<div class="stat"><b id="completed">0</b><small>Completed</small></div>
+<div class="stat"><b id="pending">0</b><small>Pending</small></div>
+<div class="stat"><b id="rate">0%</b><small>Completion rate</small></div>
+</div>
+<p class="sub">Overall completion</p>
+<div class="progressbar"><div class="progressfill" id="progress"></div></div>
+</section>
+
+<section class="panel">
+<h3>➕ Add a new task</h3>
+<label>Task title</label>
+<input id="taskTitle" placeholder="e.g. Study Biology">
+
+<label>Description</label>
+<textarea id="taskDesc" placeholder="Write task details (optional)"></textarea>
+
+<label>Date</label>
+<input id="taskDate" type="date">
+
+<label>Priority</label>
+<select id="taskPriority">
+<option value="Normal">Normal</option>
+<option value="Important">Important</option>
+<option value="High">High</option>
+</select>
+
+<div class="toolbar">
+<button class="primary" onclick="addTask()">＋ Add task</button>
+<button onclick="clearForm()">Clear</button>
+</div>
+</section>
+
+<section class="panel">
+<div class="toolbar" style="justify-content:space-between">
+<h3>📚 My Tasks</h3>
+<select id="filter" onchange="render()" style="width:auto">
+<option value="All">All tasks</option>
+<option value="Pending">Pending</option>
+<option value="Completed">Completed</option>
+</select>
+</div>
+<input id="search" placeholder="Search tasks..." oninput="render()">
+<div id="taskList"></div>
+</section>
+
+<section class="panel">
+<h3>📅 Progress Records</h3>
+<div class="toolbar">
+<button onclick="showRecords('day')">Daily</button>
+<button onclick="showRecords('week')">Weekly</button>
+<button onclick="showRecords('month')">Monthly</button>
+</div>
+<div id="records" class="empty">Choose a record period.</div>
+<button class="green" onclick="exportRecords()">⬇ Export records</button>
+</section>
+
+</main>
+
+<footer>StudyMate Planner · Your study data is saved on this device.</footer>
+
+<div class="modal" id="celebration">
+<div class="modalbox">
+<div style="font-size:65px">🐱🎀</div>
+<h2>Wonderful work! 🌷</h2>
+<p>You completed a task!</p>
+<p>Doctor Kitty is proud of your progress. 🩺</p>
+<button class="primary" onclick="closeCelebration()">Continue</button>
+</div>
+</div>
+
+<script>
+const KEY="StudyMatePlannerTasks";
+let tasks=JSON.parse(localStorage.getItem(KEY)||"[]");
+let editingId=null;
+
+const $=id=>document.getElementById(id);
+
+function saveData(){
+localStorage.setItem(KEY,JSON.stringify(tasks));
+}
+
+function today(){
+return new Date().toISOString().slice(0,10);
+}
+
+$("taskDate").value=today();
+
+function clearForm(){
+$("taskTitle").value="";
+$("taskDesc").value="";
+$("taskDate").value=today();
+$("taskPriority").value="Normal";
+editingId=null;
+}
+
+function addTask(){
+const title=$("taskTitle").value.trim();
+if(!title){alert("Please enter a task title.");return;}
+
+const data={
+title,
+description:$("taskDesc").value.trim(),
+date:$("taskDate").value||today(),
+priority:$("taskPriority").value
+};
+
+if(editingId!==null){
+const t=tasks.find(x=>x.id===editingId);
+if(t)Object.assign(t,data);
+editingId=null;
+}else{
+tasks.push({
+id:Date.now(),
+...data,
+done:false,
+completedAt:null,
+createdAt:Date.now()
+});
+}
+
+saveData();
+clearForm();
+render();
+}
+
+function editTask(id){
+const t=tasks.find(x=>x.id===id);
+if(!t)return;
+$("taskTitle").value=t.title;
+$("taskDesc").value=t.description;
+$("taskDate").value=t.date;
+$("taskPriority").value=t.priority;
+editingId=id;
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteTask(id){
+if(!confirm("Delete this task?"))return;
+tasks=tasks.filter(t=>t.id!==id);
+saveData();
+render();
+}
+
+function completeTask(id){
+const t=tasks.find(x=>x.id===id);
+if(!t)return;
+t.done=!t.done;
+t.completedAt=t.done?Date.now():null;
+saveData();
+render();
+if(t.done)$("celebration").style.display="flex";
+}
+
+function closeCelebration(){
+$("celebration").style.display="none";
+}
+
+function esc(s){
+return String(s||"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function render(){
+const filter=$("filter").value;
+const search=$("search").value.toLowerCase();
+
+let list=tasks.filter(t=>{
+const matchesFilter=
+filter==="All"||
+(filter==="Pending"&&!t.done)||
+(filter==="Completed"&&t.done);
+const matchesSearch=
+(t.title+" "+t.description).toLowerCase().includes(search);
+return matchesFilter&&matchesSearch;
+});
+
+list.sort((a,b)=>a.date.localeCompare(b.date));
+
+$("taskList").innerHTML=list.length?list.map(t=>`
+<div class="task ${t.done?"done":""}">
+<div class="toolbar" style="justify-content:space-between">
+<span class="tag">${esc(t.priority)}</span>
+<span class="sub">${esc(t.date)}</span>
+</div>
+<h3>${esc(t.title)}</h3>
+<p>${esc(t.description)}</p>
+<div class="toolbar">
+<button class="green" onclick="completeTask(${t.id})">
+${t.done?"↶ Undo":"✓ Complete"}
+</button>
+<button onclick="editTask(${t.id})">✎ Edit</button>
+<button class="danger" onclick="deleteTask(${t.id})">Delete</button>
+</div>
+</div>
+`).join(""):'<div class="empty">No tasks found. Add a new task! 🌷</div>';
+
+const done=tasks.filter(t=>t.done).length;
+const total=tasks.length;
+const percent=total?Math.round(done/total*100):0;
+
+$("total").textContent=total;
+$("completed").textContent=done;
+$("pending").textContent=total-done;
+$("rate").textContent=percent+"%";
+$("progress").style.width=percent+"%";
+}
+
+function showRecords(period){
+const now=new Date();
+let start=new Date(now);
+
+if(period==="day"){
+start.setHours(0,0,0,0);
+}else if(period==="week"){
+start.setDate(now.getDate()-6);
+start.setHours(0,0,0,0);
+}else{
+start.setDate(1);
+start.setHours(0,0,0,0);
+}
+
+const records=tasks.filter(t=>
+t.done&&t.completedAt>=start.getTime()
+);
+
+$("records").innerHTML=`
+<h3>${period==="day"?"Today":period==="week"?"Last 7 days":"This month"}</h3>
+<p>${records.length} completed tasks</p>
+${records.length?records.map(t=>`
+<div class="historyrow">
+<span>${esc(t.title)}</span>
+<b>✓ Completed</b>
+</div>
+`).join(""):'<p>No completed tasks in this period.</p>'}
+`;
+}
+
+function exportRecords(){
+const data={
+app:"StudyMate Planner",
+exportedAt:new Date().toISOString(),
+tasks:tasks
+};
+
+const blob=new Blob(
+[JSON.stringify(data,null,2)],
+{type:"application/json"}
+);
+
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="StudyMate-planner-records.json";
+a.click();
+URL.revokeObjectURL(url);
+}
+
+render();
+</script>
+</body>
+</html>
+
